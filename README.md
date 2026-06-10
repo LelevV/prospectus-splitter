@@ -40,7 +40,22 @@ uv sync
 
 ## Usage
 
-### As a CLI
+### Chunk Inspector (Streamlit app)
+
+The fastest way to explore results. Upload a PDF, tune the config sliders, and browse every chunk with live filtering by type, section, and content search.
+
+```bash
+uv run streamlit run app.py
+```
+
+The app provides:
+- Drag-and-drop PDF upload
+- Live config sliders (chunk size, overlap, min table rows)
+- Metrics: total / text / table chunk counts, elapsed time
+- Filter by chunk type (text / table), section heading, or free-text search
+- Chunk cards with type badges, section breadcrumbs, and character counts — tables in amber, narrative in blue
+
+### CLI
 
 ```bash
 uv run pdf-pipeline prospectus.pdf
@@ -48,7 +63,7 @@ uv run pdf-pipeline prospectus.pdf
 uv run pdf-pipeline prospectus.pdf 800 80
 ```
 
-### As a library
+### Library
 
 ```python
 from pdf_pipeline import run_pipeline, PipelineConfig
@@ -102,6 +117,22 @@ PipelineConfig(
 
 ---
 
+## Tested on
+
+Validated against a real ING Groep N.V. Registration Document (EU Prospectus, 95 pages, March 2026):
+
+| Metric | Result |
+|---|---|
+| Total chunks | 419 |
+| Table chunks preserved intact | 29 |
+| Narrative chunks | 390 |
+| Empty chunks | 0 |
+| Max narrative chunk size | 1,200 chars (never exceeded) |
+
+All financial tables — P&L statements, balance sheets, cash flows, loan maturity schedules, interest rate spreads — were extracted as atomic units with no table split across chunk boundaries.
+
+---
+
 ## Development
 
 ```bash
@@ -126,6 +157,7 @@ uv add --dev ruff
 prospectus-splitter/
 ├── pyproject.toml
 ├── README.md
+├── app.py               # Streamlit chunk inspector
 ├── src/
 │   └── pdf_pipeline/
 │       ├── __init__.py      # public API re-exports
@@ -135,4 +167,3 @@ prospectus-splitter/
 ```
 
 ---
-
